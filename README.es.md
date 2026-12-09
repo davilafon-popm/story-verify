@@ -1,6 +1,6 @@
 # story-verify
 
-[English](README.md) · Licencia: [Apache 2.0](LICENSE) · Estado: versión inicial (0.2.0) · Complementos: [story-audit](https://github.com/davilafon-popm/story-audit), [story-forge](https://github.com/davilafon-popm/story-forge)
+[English](README.md) · Licencia: [Apache 2.0](LICENSE) · Estado: versión inicial (0.3.0) · Complementos: [story-audit](https://github.com/davilafon-popm/story-audit), [story-forge](https://github.com/davilafon-popm/story-forge)
 
 Verifica los criterios de aceptación de una historia de usuario en la app funcionando —emulador Android, simulador iOS o un teléfono real— y registra, para cada criterio, si cumple, no cumple, quedó bloqueado o no se puede verificar tal como está escrito, con capturas como evidencia.
 
@@ -38,8 +38,8 @@ El perfil del equipo (tracker, apps, etiquetas de acciones de alto, carpeta de e
 
 Cada criterio que no cumple recibe un tipo de defecto y un responsable: desarrollo (`D-I18N` texto sin traducir, `D-ERROR` error genérico, `D-MARKET` datos de otro país…), Product Owner (`S-VAGUE`, `S-GAP`, `S-SCOPE`…) o ambiente ([reference/defect-types.md](reference/defect-types.md)). `sv-patterns` los agrupa en el tiempo (y, si quieres, con los hallazgos de QA de story-audit), mantiene un registro privado de patrones ([reference/patterns-format.md](reference/patterns-format.md)) y marca los que **siguen ocurriendo después de reportados**. Cada patrón confirmado recibe una acción preventiva: un punto de la lista de chequeo antes de QA para desarrollo, o una lección que el redactor lee antes de la siguiente historia. Los patrones son sobre errores repetidos, nunca sobre personas.
 
-## Con story-audit y story-forge
+## Parte del ecosistema de historias
 
-Ver [docs/integration.es.md](docs/integration.es.md). story-verify nunca edita tickets ni escribe en la wiki.
+story-verify es uno de tres plugins que funcionan solos y aprenden juntos: [story-forge](https://github.com/davilafon-popm/story-forge) redacta, [story-audit](https://github.com/davilafon-popm/story-audit) revisa y story-verify comprueba la app. Instala solo lo que tu escenario necesita. Comparten un perfil, una taxonomía de defectos y un pequeño **resumen de aprendizaje** por mercado que el redactor lee primero, para que un error encontrado en la app se prevenga desde el primer borrador de la siguiente historia. Detalle: [reference/ecosystem.md](reference/ecosystem.md) y [docs/integration.es.md](docs/integration.es.md). story-verify nunca edita tickets.
 
 Licencia: Apache 2.0. Autor: David Dávila.

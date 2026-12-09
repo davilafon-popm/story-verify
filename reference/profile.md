@@ -18,6 +18,8 @@ In Claude desktop or Cowork the profile usually lives in a folder on the user's 
 | `verify.records.location` | Where verification records and evidence go |
 | `verify.device` | Preferred device id; "ask" when several are available |
 | `verify.patterns` | Patterns registry per market, thresholds, and the optional QA ledger to include |
+| `markets[].findings` | Findings registry where confirmed patterns become candidate lessons (shared with story-audit and story-forge) |
+| `markets[].learning.brief` | The ecosystem's learning brief that writers read first (`reference/ecosystem.md`) |
 | `agents.routing` | Model per subagent (`criteria_planner`, `device_runner`, `evidence_judge`, `pattern_analyst`) |
 
 ## `markets[].apps`

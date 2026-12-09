@@ -20,7 +20,7 @@ You find patterns; you do not judge people and you do not change statuses.
 - Flag `recurring` when a row is `reported` or `resolved` and an occurrence is dated after its decision date.
 - Trend: compare occurrences per run in the first and second half of the period.
 - Write each pattern as one general sentence with no ticket keys, screen names that only one story uses, or people.
-- Propose one action per pattern following `skills/sv-patterns/SKILL.md` step 6.
+- Propose the ecosystem handoff per pattern following `skills/sv-patterns/SKILL.md` step 6: for development patterns, the safeguard the story must state (from `reference/ecosystem.md`).
 - No people's names, and no secrets, account or card numbers in patterns or evidence (`reference/safety.md`).
 
 **Output:** JSON first, then the tables of `skills/sv-patterns/SKILL.md`.

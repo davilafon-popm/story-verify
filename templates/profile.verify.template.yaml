@@ -34,6 +34,11 @@ markets:
         environment: qa           # qa | uat | staging — never production
         source: file              # file | firebase-app-distribution | testflight | store-internal
         source_notes: ""
+    findings:                     # shared lessons registry (reference/findings-format.md)
+      storage: local              # wiki | repo | local
+      location: "learning/findings-main.md"
+    learning:
+      brief: "learning/brief-main.md"   # what writers read first (reference/ecosystem.md)
     data:
       support_phone: ""
       currencies: []

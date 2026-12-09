@@ -15,6 +15,7 @@ Tres plugins, tres repositorios, un perfil de equipo. Cada uno funciona solo.
 - **Perfil.** Los tres leen el mismo `story-forge.profile.yaml` (o un `<empresa>.profile.yaml` privado). story-verify agrega `markets[].apps` y `verify`; los otros los ignoran.
 - **ID de controles.** Si un criterio no se puede verificar tal como está escrito, story-verify nombra el control de story-audit relacionado (Q-17 resultado observable, Q-06 palabras vagas, Q-07 contradicción, Q-27 cobertura), así el hallazgo significa lo mismo en ambos.
 - **Registros.** Un registro de verificación (`reference/verification-record.md`) le dice a story-audit qué hizo la app: si un criterio claro no se cumple, apunta a desarrollo; si nadie puede verificar el criterio, apunta a la historia.
+- **Ecosistema.** El contrato compartido —escenarios, almacenes, códigos de defecto con su salvaguarda en la historia y el resumen de aprendizaje— está en `reference/ecosystem.md`, idéntico en los tres repositorios.
 - **Patrones.** `sv-patterns` puede contar el registro de QA de story-audit junto con sus propios registros. Los patrones del Product Owner pasan como lecciones candidatas al registro de hallazgos de story-audit (con `sa-findings`); los de desarrollo, a una lista de chequeo antes de QA que comparte el Product Owner.
 - **Redactor.** Las reescrituras propuestas van al redactor (story-forge o el tuyo) cuando nombras el ticket.
 

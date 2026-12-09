@@ -99,3 +99,11 @@ def test_defect_types_doc_lists_codes_used_by_agents():
     text = (ROOT / "reference" / "defect-types.md").read_text(encoding="utf-8")
     for code in ("D-I18N", "D-ERROR", "D-MARKET", "S-VAGUE", "S-NOT-OBSERVABLE", "E-DATA"):
         assert f"`{code}`" in text, code
+
+
+def test_defect_codes_match_the_ecosystem():
+    import re
+    eco = (ROOT / "reference" / "ecosystem.md").read_text(encoding="utf-8")
+    local = (ROOT / "reference" / "defect-types.md").read_text(encoding="utf-8")
+    pat = r"^\| `([DSE]-[A-Z0-9-]+)` \|"
+    assert set(re.findall(pat, eco, re.M)) == set(re.findall(pat, local, re.M))

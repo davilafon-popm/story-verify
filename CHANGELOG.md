@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 — 2026-12-09
+
+The story ecosystem.
+
+- `reference/ecosystem.md` (shared word for word with story-forge and story-audit): scenarios with one, two or three members, shared stores, one defect taxonomy with the **safeguard** each story must state, the learning brief and the handoffs.
+- `sv-patterns` now shares confirmed patterns: product-owner patterns become candidate lessons and development patterns become candidate safeguard lessons in the findings registry, and it refreshes the market's learning brief that writers read first.
+- Carries `reference/findings-format.md` (shared) and the multi-repository `tools/check_shared_contracts.py` (strict in CI).
+- Fix: plugin description shortened to the 500-character limit; the validator now checks every description.
+
 ## 0.2.0 — 2026-12-09
 
 It learns which mistakes keep repeating.

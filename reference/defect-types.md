@@ -1,5 +1,7 @@
 # Defect types and owners
 
+The codes, owners and story safeguards are defined once for the whole ecosystem in `reference/ecosystem.md`; this page adds examples and the rules for choosing a code during verification.
+
 Every criterion that does not pass gets one **defect type**, one **owner** and a short **subject** (the element or area, in a few generic words, e.g. "titles of the destination sheet", "insufficient-funds message"). Patterns (`reference/patterns-format.md`) are built from these three fields, so use the same codes and keep subjects generic.
 
 ## Development (owner: `development`)
