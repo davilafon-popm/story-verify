@@ -1,0 +1,7 @@
+story-verify
+Copyright 2026 David Dávila
+
+This product includes the story-verify method (verification plan, result
+categories, safety rules, verification record and the separation of runner and
+judge) created by David Dávila. Device control is provided by mobile-mcp
+(Apache 2.0), installed separately by the user.

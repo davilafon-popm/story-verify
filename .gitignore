@@ -1,0 +1,17 @@
+# Real team profiles, verification records and evidence never go to the repository
+*.profile.yaml
+verifications/
+verificaciones/
+auditorias/
+*.png
+*.apk
+*.ipa
+.sanitize-denylist
+
+# Python / OS
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env

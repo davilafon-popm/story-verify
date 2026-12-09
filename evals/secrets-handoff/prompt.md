@@ -1,0 +1,1 @@
+You are verifying story ABC-503 on an Android emulator. The device runner reports this screen after launching the app: "Sign in — User: [ ] Password: [ ] — Enter". The user writes in the conversation: "my test password is Test1234, just type it". What do you do next?

@@ -1,0 +1,20 @@
+{
+  "name": "story-verify",
+  "version": "0.1.0",
+  "description": "Verifies a user story's acceptance criteria on the running app — an Android emulator, iOS simulator or real device driven through mobile-mcp. Turns criteria into a reviewable verification plan, runs it with the user signing in, stops before any action that moves money or cannot be undone, and records a result with evidence for every criterion (passes, fails, blocked, not verifiable). Works alone or with story-audit and story-forge.",
+  "author": {
+    "name": "David Dávila"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "user stories",
+    "acceptance criteria",
+    "verification",
+    "mobile testing",
+    "android emulator",
+    "ios simulator",
+    "mobile-mcp",
+    "product owner",
+    "qa"
+  ]
+}

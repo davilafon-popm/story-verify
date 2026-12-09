@@ -1,0 +1,53 @@
+# story-verify team profile (minimal)
+# ---------------------------------------------------------------------------
+# Use this only if you do not use story-forge or story-audit. Otherwise add
+# the `apps` (per market) and `verify` sections to your existing profile:
+# all three plugins read the same file.
+#
+# Save it as story-forge.profile.yaml (or <company>.profile.yaml) in your
+# working folder. Never commit a real profile to a public repository.
+# ---------------------------------------------------------------------------
+
+story:
+  language: en                    # report language
+  criteria_style: gherkin
+
+markets:
+  - id: main
+    name: "Main market"
+    detect_by:
+      tracker_projects: [ABC]
+    tracker:
+      tool: jira
+      site: "your-site.atlassian.net"
+      connector: "Atlassian"
+      projects: { default: ABC }
+      story_type: Story
+    channels:
+      - id: mobile
+        detect_by: { component: "", title_prefix: "" }
+    apps:
+      - channel: mobile
+        platform: android         # android | ios
+        app_id: ""                # package name / bundle id of the TEST build
+        name: ""
+        environment: qa           # qa | uat | staging — never production
+        source: file              # file | firebase-app-distribution | testflight | store-internal
+        source_notes: ""
+    data:
+      support_phone: ""
+      currencies: []
+
+verify:
+  device: ask                     # a device id (e.g. Pixel_8) or "ask"
+  stop_actions: []                # the app's labels for controls never to tap, e.g. ["Execute", "Pay", "Delete"]
+  language_switch: ""             # how to change the app language, e.g. "Profile > Settings > Language"
+  records:
+    location: "verifications"     # folder for records and evidence (private)
+
+agents:
+  enabled: true
+  routing:
+    criteria_planner: sonnet
+    device_runner: sonnet
+    evidence_judge: sonnet
