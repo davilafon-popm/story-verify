@@ -1,6 +1,6 @@
 # story-verify
 
-[Español](README.es.md) · License: [Apache 2.0](LICENSE) · Status: early release (0.1.0) · Companions: [story-audit](https://github.com/davilafon-popm/story-audit), [story-forge](https://github.com/davilafon-popm/story-forge)
+[Español](README.es.md) · License: [Apache 2.0](LICENSE) · Status: early release (0.2.0) · Companions: [story-audit](https://github.com/davilafon-popm/story-audit), [story-forge](https://github.com/davilafon-popm/story-forge)
 
 Verifies a user story's acceptance criteria on the running app — Android emulator, iOS simulator or a real phone — and records, for every criterion, whether it passes, fails, is blocked or cannot be verified as written, with screenshots as evidence.
 
@@ -9,8 +9,9 @@ Verifies a user story's acceptance criteria on the running app — Android emula
 | `sv-setup` | Checks the device connection, installs or locates the test build, adds the app and verify sections to the team profile |
 | `sv-plan` | Turns the criteria into a verification plan to review first: start screen, data, steps, observable outcome, stop actions, criteria not verifiable as written |
 | `sv-verify` | Runs the plan on the device, judges each criterion with evidence, saves a record and a report |
+| `sv-patterns` | Learns which mistakes keep repeating — by developers or in the stories — across stories, sprints and builds, and whether they come back after being reported |
 
-Subagents: `criteria-planner` (plans, never touches the device), `device-runner` (operates the device, never judges), `evidence-judge` (judges from the runner's observations, never operates the device). Keeping the runner and the judge apart avoids "it looked fine" verdicts.
+Subagents: `criteria-planner` (plans, never touches the device), `device-runner` (operates the device, never judges), `evidence-judge` (judges from the runner's observations, never operates the device), `pattern-analyst` (clusters repeated defects, never counts by hand). Keeping the runner and the judge apart avoids "it looked fine" verdicts.
 
 ## Safe by design
 
@@ -37,6 +38,10 @@ Your team profile (tracker, apps, stop-action labels, evidence folder) stays pri
 
 `passes` · `fails` · `partial` · `blocked` · `not-verifiable` · `ambiguous`, each with a confidence level ([reference/results.md](reference/results.md)). `not-verifiable` and `ambiguous` are findings about the story, linked to story-audit's check IDs; `fails` points to development. Records ([reference/verification-record.md](reference/verification-record.md)) can be summarized and compared between runs with `scripts/summarize.py`.
 
+## It learns
+
+Every criterion that does not pass gets a defect type and an owner — development (`D-I18N` untranslated text, `D-ERROR` generic error, `D-MARKET` another market's data…), product owner (`S-VAGUE`, `S-GAP`, `S-SCOPE`…) or environment ([reference/defect-types.md](reference/defect-types.md)). `sv-patterns` groups them over time (optionally with QA's findings from story-audit), keeps a private patterns registry ([reference/patterns-format.md](reference/patterns-format.md)) and flags the ones that are **recurring after being reported**. Each confirmed pattern gets a preventive action: a pre-QA checklist item for developers, or a lesson the story writer reads before the next story. Patterns are about repeated mistakes, never about people.
+
 ## With story-audit and story-forge
 
 See [docs/integration.md](docs/integration.md). story-verify never edits tickets or writes to the wiki.
@@ -45,10 +50,10 @@ See [docs/integration.md](docs/integration.md). story-verify never edits tickets
 
 ```
 .claude-plugin/   plugin and marketplace manifests (the plugin is the repository root)
-skills/           sv-setup, sv-plan, sv-verify
-agents/           criteria-planner, device-runner, evidence-judge
-reference/        safety, results, verification record, device tools, profile, report
-scripts/          summarize.py (counts, --compare, --folder)
+skills/           sv-setup, sv-plan, sv-verify, sv-patterns
+agents/           criteria-planner, device-runner, evidence-judge, pattern-analyst
+reference/        safety, results, defect types, patterns registry, verification record, device tools, profile, report
+scripts/          summarize.py (counts, --compare, --folder, --patterns)
 templates/        minimal profile
 evals/            evaluation cases (claude plugin eval story-verify@story-verify)
 docs/             device setup, integration

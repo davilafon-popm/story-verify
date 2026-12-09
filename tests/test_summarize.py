@@ -65,3 +65,37 @@ def test_safety_rules_are_cited_by_every_skill_and_agent():
     missing = [f.name if f.parent.name == "agents" else f.parent.name for f in files
                if "reference/safety.md" not in f.read_text(encoding="utf-8")]
     assert missing == [], missing
+
+
+def test_patterns_groups_by_owner_and_type(tmp_path):
+    def r(story, run, crit):
+        return {"story": story, "run": run, "app": {"version": "1.0"}, "sprint": "S1", "criteria": crit}
+    d = tmp_path / "main"
+    (d / "A-1").mkdir(parents=True)
+    (d / "A-2").mkdir(parents=True)
+    (d / "A-1" / "2026-12-01-1.json").write_text(json.dumps(r("A-1", "2026-12-01-1", [
+        {"n": 1, "result": "fails", "defect_type": "D-I18N", "owner": "development", "subject": "sheet titles"},
+        {"n": 2, "result": "passes"},
+        {"n": 3, "result": "not-verifiable", "defect_type": "S-VAGUE", "owner": "product-owner", "subject": "amount"},
+        {"n": 4, "result": "fails", "defect_type": "D-TEXT", "owner": "development", "confidence": "low"}])))
+    (d / "A-2" / "2026-12-09-1.json").write_text(json.dumps(r("A-2", "2026-12-09-1", [
+        {"n": 5, "result": "partial", "defect_type": "D-I18N", "owner": "development", "subject": "button labels"}])))
+    ledger = tmp_path / "qa.jsonl"
+    ledger.write_text("\n".join(json.dumps(x) for x in [
+        {"qa_item": "Q-9", "point": 1, "story": "A-3", "category": "rule-not-cited", "check": "Q-20", "created": "2026-11-25"},
+        {"qa_item": "Q-9", "point": 2, "story": "A-3", "category": "out-of-story-scope"}]) + "\n")
+    out = MOD.patterns(d, ledger)
+    assert out["runs"] == 2 and out["qa_points"] == 1
+    top = out["groups"][0]
+    assert (top["owner"], top["type"], top["stories"], top["occurrences"]) == ("development", "D-I18N", 2, 2)
+    assert top["first_seen"] == "2026-12-01" and top["last_seen"] == "2026-12-09"
+    types = {(g["owner"], g["type"]) for g in out["groups"]}
+    assert ("product-owner", "S-VAGUE") in types and ("product-owner", "S-Q-20") in types
+    assert ("development", "D-TEXT") not in types  # low confidence does not count
+    assert out["by_owner"]["development"] == 2
+
+
+def test_defect_types_doc_lists_codes_used_by_agents():
+    text = (ROOT / "reference" / "defect-types.md").read_text(encoding="utf-8")
+    for code in ("D-I18N", "D-ERROR", "D-MARKET", "S-VAGUE", "S-NOT-OBSERVABLE", "E-DATA"):
+        assert f"`{code}`" in text, code

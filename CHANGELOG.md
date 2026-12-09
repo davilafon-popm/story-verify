@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 — 2026-12-09
+
+It learns which mistakes keep repeating.
+
+- Defect types and owners for every criterion that does not pass (`reference/defect-types.md`): development `D-*`, product owner `S-*` (linked to story-audit checks), environment `E-*`, plus a short generic subject.
+- Patterns registry per market (`reference/patterns-format.md`): candidate → confirmed → reported → resolved, and `recurring` when a reported mistake comes back.
+- New skill `sv-patterns` and subagent `pattern-analyst`; `scripts/summarize.py --patterns` counts defects by owner and type across stories, epics, sprints and builds, optionally with story-audit's QA ledger (`--ledger`).
+- Verification record v2: `epic`, `sprint`, and `defect_type`, `owner`, `subject` per criterion (v1 records are still read).
+- New evaluation case `patterns-recurring`.
+
 ## 0.1.0 — 2026-12-09
 
 First release.

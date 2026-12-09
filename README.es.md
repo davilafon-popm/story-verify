@@ -1,6 +1,6 @@
 # story-verify
 
-[English](README.md) · Licencia: [Apache 2.0](LICENSE) · Estado: versión inicial (0.1.0) · Complementos: [story-audit](https://github.com/davilafon-popm/story-audit), [story-forge](https://github.com/davilafon-popm/story-forge)
+[English](README.md) · Licencia: [Apache 2.0](LICENSE) · Estado: versión inicial (0.2.0) · Complementos: [story-audit](https://github.com/davilafon-popm/story-audit), [story-forge](https://github.com/davilafon-popm/story-forge)
 
 Verifica los criterios de aceptación de una historia de usuario en la app funcionando —emulador Android, simulador iOS o un teléfono real— y registra, para cada criterio, si cumple, no cumple, quedó bloqueado o no se puede verificar tal como está escrito, con capturas como evidencia.
 
@@ -9,8 +9,9 @@ Verifica los criterios de aceptación de una historia de usuario en la app funci
 | `sv-setup` | Revisa la conexión con el dispositivo, instala o ubica la versión de prueba y agrega las secciones de app y verificación al perfil |
 | `sv-plan` | Convierte los criterios en un plan para revisar antes: pantalla de inicio, datos, pasos, resultado observable, acciones de alto y criterios no verificables |
 | `sv-verify` | Ejecuta el plan en el dispositivo, juzga cada criterio con evidencia y guarda un registro y un informe |
+| `sv-patterns` | Aprende qué errores se repiten —de desarrollo o en las historias— entre historias, sprints y versiones, y si vuelven después de reportados |
 
-Subagentes: `criteria-planner` (planifica, nunca toca el dispositivo), `device-runner` (opera el dispositivo, nunca juzga) y `evidence-judge` (juzga con lo observado, nunca opera el dispositivo).
+Subagentes: `criteria-planner` (planifica, nunca toca el dispositivo), `device-runner` (opera el dispositivo, nunca juzga) y `evidence-judge` (juzga con lo observado, nunca opera el dispositivo) y `pattern-analyst` (agrupa defectos repetidos, no cuenta a mano).
 
 ## Seguro por diseño
 
@@ -32,6 +33,10 @@ Subagentes: `criteria-planner` (planifica, nunca toca el dispositivo), `device-r
 3. Di "prepara la verificación de historias", luego "planifica la verificación de ABC-123" y "verifica la historia ABC-123 en la app".
 
 El perfil del equipo (tracker, apps, etiquetas de acciones de alto, carpeta de evidencia) se queda privado en tu carpeta: copia `templates/profile.verify.template.yaml` o agrega las secciones `apps` y `verify` al perfil que usas con story-forge o story-audit.
+
+## Aprende
+
+Cada criterio que no cumple recibe un tipo de defecto y un responsable: desarrollo (`D-I18N` texto sin traducir, `D-ERROR` error genérico, `D-MARKET` datos de otro país…), Product Owner (`S-VAGUE`, `S-GAP`, `S-SCOPE`…) o ambiente ([reference/defect-types.md](reference/defect-types.md)). `sv-patterns` los agrupa en el tiempo (y, si quieres, con los hallazgos de QA de story-audit), mantiene un registro privado de patrones ([reference/patterns-format.md](reference/patterns-format.md)) y marca los que **siguen ocurriendo después de reportados**. Cada patrón confirmado recibe una acción preventiva: un punto de la lista de chequeo antes de QA para desarrollo, o una lección que el redactor lee antes de la siguiente historia. Los patrones son sobre errores repetidos, nunca sobre personas.
 
 ## Con story-audit y story-forge
 

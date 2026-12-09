@@ -17,7 +17,8 @@ In Claude desktop or Cowork the profile usually lives in a folder on the user's 
 | `verify.language_switch` | How to change the app's language, when criteria cover several languages |
 | `verify.records.location` | Where verification records and evidence go |
 | `verify.device` | Preferred device id; "ask" when several are available |
-| `agents.routing` | Model per subagent (`criteria_planner`, `device_runner`, `evidence_judge`) |
+| `verify.patterns` | Patterns registry per market, thresholds, and the optional QA ledger to include |
+| `agents.routing` | Model per subagent (`criteria_planner`, `device_runner`, `evidence_judge`, `pattern_analyst`) |
 
 ## `markets[].apps`
 

@@ -11,6 +11,10 @@ Every criterion of the story gets exactly one result.
 | `not-verifiable` | The criterion cannot be checked as written: vague words, no observable outcome, outcome only in a back-end system | story | `story-gap`, check Q-17 (and Q-06 if vague) |
 | `ambiguous` | The app does something reasonable that the criterion does not clearly allow or forbid | story | `story-gap`, check Q-07 or Q-27 |
 
+## Defect type, owner and subject
+
+Every result other than `passes` also gets a defect type, an owner (`development`, `product-owner`, `environment`) and a short generic subject, following `reference/defect-types.md`. They are what `sv-patterns` learns from.
+
 ## Confidence
 
 - **high**: the expected text, state or navigation was read from the screen's element list (accessibility tree) or is unmistakable in a screenshot.

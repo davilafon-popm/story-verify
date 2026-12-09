@@ -18,8 +18,8 @@ description: Verifies a user story's acceptance criteria on the running mobile a
 3. **Sign-in.** Launch the app. When it asks for credentials, an OTP or a device enrolment, ask the user to do it on the device and wait for their "done"; confirm on screen.
 4. **Run.** Give the plan, the device id, `reference/device-tools.md` and `reference/safety.md` to the `device-runner` subagent (model `agents.routing.device_runner`, default sonnet), a few criteria at a time so screenshots do not fill the main conversation. It returns, per criterion, the steps done, the texts observed and the evidence files. If the runner hits a sign-in, a stop action or an unexpected state, it stops and reports back; ask the user, then resume.
 5. **Judge.** Give the criteria, the plan and the runner's observations (not its opinion) to the `evidence-judge` subagent (model `agents.routing.evidence_judge`). It assigns one result per criterion with `reference/results.md`. Without the Agent tool, do steps 4 and 5 yourself, keeping the same contracts.
-6. **Record.** Save the verification record (`reference/verification-record.md`) and the evidence under `verify.records.location`. Restore what you changed on the device (language, orientation, location).
-7. **Report** with `reference/report-template.md`. Offer the next steps: re-run failed criteria after a fix, send not-verifiable and ambiguous criteria to the story writer, or let story-audit use the record when it attributes QA findings.
+6. **Record.** Save the verification record (`reference/verification-record.md`, with epic, sprint and each criterion's defect type, owner and subject) and the evidence under `verify.records.location`. Restore what you changed on the device (language, orientation, location).
+7. **Report** with `reference/report-template.md`. Offer the next steps: re-run failed criteria after a fix, send not-verifiable and ambiguous criteria to the story writer, let story-audit use the record when it attributes QA findings, or run `sv-patterns` to see whether these defects repeat earlier ones.
 
 ## Never
 

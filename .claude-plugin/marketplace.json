@@ -11,7 +11,7 @@
       "name": "story-verify",
       "source": "./",
       "description": "Turn acceptance criteria into a verification plan, run it on an emulator, simulator or device through mobile-mcp, and record a result with evidence for every criterion.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }
