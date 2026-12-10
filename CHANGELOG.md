@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 — 2026-12-09
+
+Integrity, speed and calibration.
+
+- `sv-plan` saves the plan per story update (`plan-<story last update>.md`) and reuses it while the story does not change; `sv-verify` starts from it.
+- `sv-patterns` reads story-audit's QA ledger (`audit.qa_ledger`) and builds the learning brief with `scripts/build_brief.py` (shared with story-audit).
+- JSON schemas for the verification record, the audit record and the QA ledger (`reference/schemas/`), checked by `scripts/schema_check.py` (shared) and `summarize.py --check`.
+- mobile-mcp pinned to 1.0.21 in the setup guide; Android 15/16 (API 35/36) images recommended.
+- `tools/release.py` (shared) runs every check, builds a deterministic `.plugin` and creates the release. CI warns about shared-contract differences on push and is strict on releases.
+
 ## 0.3.0 — 2026-12-09
 
 The story ecosystem.

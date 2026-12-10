@@ -53,7 +53,7 @@ verify:
     registry: "verifications/patterns-main.md"   # patterns registry per market (private)
     min_stories: 2                # a defect seen in this many stories becomes a candidate pattern
     quiet_runs: 5                 # runs without the defect after "reported" to call it resolved
-    qa_ledger: ""                 # optional: story-audit's QA ledger (JSON Lines) to count QA points too
+    qa_ledger: ""                 # only without story-audit; otherwise audit.qa_ledger is used
 
 agents:
   enabled: true

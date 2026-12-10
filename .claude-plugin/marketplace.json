@@ -11,7 +11,7 @@
       "name": "story-verify",
       "source": "./",
       "description": "Verify acceptance criteria on the running mobile app with evidence per criterion, learn which mistakes keep repeating, and share them with the story ecosystem (story-forge, story-audit).",
-      "version": "0.3.0"
+      "version": "0.4.0"
     }
   ]
 }

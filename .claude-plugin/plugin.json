@@ -1,6 +1,6 @@
 {
   "name": "story-verify",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Verifies a user story's acceptance criteria on the running app (Android emulator, iOS simulator or phone, through mobile-mcp) with evidence per criterion; the user signs in and it stops before actions that move money or cannot be undone. Learns which mistakes keep repeating, from developers or in the stories, and shares them with the story ecosystem so the next story prevents them. Works alone or with story-audit and story-forge.",
   "author": {
     "name": "David Dávila"

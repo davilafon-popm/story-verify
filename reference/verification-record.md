@@ -48,4 +48,5 @@ Without a location, ask once where to save them. Records and evidence are privat
 - `epic` and `sprint` (when the tracker has them) let `sv-patterns` tell whether a mistake repeats across features and sprints.
 - Version 1 records (without defect type) are still read; they count in results but not in patterns.
 - `story_updated` lets a later run tell whether the story changed since this verification.
+- `scripts/summarize.py --check <files>` validates records against `reference/schemas/verification-record.schema.json` (shared with story-audit through `scripts/schema_check.py`).
 - `scripts/summarize.py` summarizes records, compares runs and groups defects for patterns (`--patterns`).

@@ -13,9 +13,10 @@ No device is needed for this skill.
 
 ## Steps
 
-1. **Story.** Read the story (ticket key from the tracker in the profile, or pasted text): description, numbered acceptance criteria, scope and out of scope, and the replies on the ticket. Detect market and channel; only mobile channels are verified on a device (say so for web stories).
+1. **Story.** Ask the tracker first only for the story's last update; if a saved plan matches it, skip to step 4. Otherwise read the story (ticket key from the tracker in the profile, or pasted text): description, numbered acceptance criteria, scope and out of scope, and the replies on the ticket. Detect market and channel; only mobile channels are verified on a device (say so for web stories).
 2. **Plan.** Give the criteria, the profile extract (market data, `verify.stop_actions`, language switch) and `reference/safety.md` to the `criteria-planner` subagent (model `agents.routing.criteria_planner`, default sonnet). Without the Agent tool, plan yourself with the same contract.
-3. **Review.** Show the plan. Ask the user only for what is missing: test data (which test user, which accounts or products exist), and whether states that are hard to reach (errors, limits, empty lists) can be prepared. Keep the plan as the run's input.
+3. **Save and reuse.** Save the approved plan as `<records>/<market>/<KEY>/plan-<story last update>.md`. Next time, if a plan exists for the story's current last-update date, reuse it instead of planning again; plan again only when the story changed.
+4. **Review.** Show the plan. Ask the user only for what is missing: test data (which test user, which accounts or products exist), and whether states that are hard to reach (errors, limits, empty lists) can be prepared. Keep the plan as the run's input.
 
 ## Plan format
 

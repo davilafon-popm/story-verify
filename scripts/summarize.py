@@ -7,6 +7,8 @@ Usage:
   python -I scripts/summarize.py --folder RECORDS/       latest run per story
   python -I scripts/summarize.py --patterns RECORDS/ [--ledger QA.jsonl]
                                                          defects grouped by owner and type
+  python -I scripts/summarize.py --check RECORD.json [...]
+                                                         validate records against reference/schemas
 """
 import argparse
 import json
@@ -118,7 +120,17 @@ def main(argv=None):
     p.add_argument("--folder")
     p.add_argument("--patterns", metavar="RECORDS")
     p.add_argument("--ledger", help="story-audit QA ledger (JSON Lines), with --patterns")
+    p.add_argument("--check", nargs="+", metavar="RECORD", help="validate records against reference/schemas")
     a = p.parse_args(argv)
+    if a.check:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("schema_check", pathlib.Path(__file__).with_name("schema_check.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        rc = mod.main(["verification-record", *a.check])
+        if a.ledger:
+            rc |= mod.main(["qa-ledger", a.ledger])
+        return rc
     load = lambda f: json.loads(pathlib.Path(f).read_text(encoding="utf-8"))  # noqa: E731
     if a.compare:
         out = compare(load(a.compare[0]), load(a.compare[1]))

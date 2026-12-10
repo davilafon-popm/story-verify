@@ -53,7 +53,7 @@ story-verify is one of three plugins that work alone and learn together — [sto
 skills/           sv-setup, sv-plan, sv-verify, sv-patterns
 agents/           criteria-planner, device-runner, evidence-judge, pattern-analyst
 reference/        ecosystem, findings format, safety, results, defect types, patterns registry, verification record, device tools, profile, report
-scripts/          summarize.py (counts, --compare, --folder, --patterns)
+scripts/          summarize.py (counts, --compare, --folder, --patterns, --check), schema_check.py and build_brief.py (shared with story-audit)
 templates/        minimal profile
 evals/            evaluation cases (claude plugin eval story-verify@story-verify)
 docs/             device setup, integration

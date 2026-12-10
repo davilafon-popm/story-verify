@@ -1,5 +1,7 @@
 # Driving the device
 
+Checked with mobile-mcp **1.0.21** (the version pinned in `docs/device-setup.md`).
+
 story-verify drives the app through **mobile-mcp** (open source, Apache 2.0): Android emulators and devices through `adb`, iOS simulators through Xcode, real iOS devices over USB. Setup is in `docs/device-setup.md`. In Claude desktop the server runs on the user's computer; its tools appear with a `mobile-mcp` prefix (sometimes behind another prefix when the session reaches the computer remotely).
 
 ## Tools used

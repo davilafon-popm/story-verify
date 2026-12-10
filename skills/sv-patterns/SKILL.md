@@ -14,7 +14,7 @@ No device is needed for this skill. It never sends messages or edits tickets; it
 ## Steps
 
 1. **Profile.** Load `verify.records.location` and `verify.patterns` (`reference/profile.md`). One market per run; never mix markets.
-2. **Count.** Run `python -I scripts/summarize.py --patterns <records>/<market>` and, if `verify.patterns.qa_ledger` is set, add `--ledger <file>`. The script groups every non-passing criterion (and every QA point with an owner) by owner and defect type, with stories, epics, sprints, builds and dates. Counting is the script's job, not the model's.
+2. **Count.** Run `python -I scripts/summarize.py --patterns <records>/<market>` and, when the profile has a QA ledger, add `--ledger <file>`: use story-audit's `audit.qa_ledger` (the single QA ledger of the ecosystem, `reference/ecosystem.md`); `verify.patterns.qa_ledger` is only a fallback for teams without story-audit. The script groups every non-passing criterion (and every QA point with an owner) by owner and defect type, with stories, epics, sprints, builds and dates. Counting is the script's job, not the model's.
 3. **Cluster.** Give the groups, their occurrences (story, criterion, subject, quoted observation), the current patterns registry and `reference/patterns-format.md` to the `pattern-analyst` subagent (model `agents.routing.pattern_analyst`, default sonnet). It merges occurrences with the same mistake into patterns, matches them with existing rows, and flags recurrences. Without the Agent tool, do it yourself with the same contract.
 4. **Review.** Show the result to the Product Owner (format below). Only they confirm, reject or mark a pattern as reported or resolved.
 5. **Update the registry** with the approved changes: new candidate rows at the end, new evidence and counts on existing rows, `recurring` where the Product Owner agrees. Never renumber codes.
@@ -23,7 +23,7 @@ No device is needed for this skill. It never sends messages or edits tickets; it
    - `development` patterns → a **candidate safeguard lesson** in the same registry, written as what the story must state to prevent the defect (the "Safeguard in the story" column), plus a one-line item for the developers' pre-QA checklist that the Product Owner shares.
    - `environment` patterns → a request for test data or service stability; nothing for the writer.
    Write to the registry only what the Product Owner approved in this conversation; if the registry is a wiki page, follow its format and keep every other row unchanged.
-7. **Refresh the learning brief** (`markets[].learning.brief`) with the format of `reference/ecosystem.md`: approved lessons, confirmed/reported/recurring patterns with their safeguard, and the count of pending decisions. This is what writers read first.
+7. **Refresh the learning brief** (`markets[].learning.brief`) with `python -I scripts/build_brief.py --market <id> --findings <registry.md> --patterns <patterns.md> --out <brief> --by story-verify` (shared with story-audit; a wiki registry is saved as markdown first), in the format of `reference/ecosystem.md`: approved lessons, confirmed/reported/recurring patterns with their safeguard, and the count of pending decisions. This is what writers read first.
 
 ## Output
 
